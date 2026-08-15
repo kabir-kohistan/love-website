@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Do You Love Me? ❤️</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            width: 100%;
+            min-height: 100vh;
+
+            overflow: hidden;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4b7d,
+                    #ff8fb3
+                );
+
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            padding: 25px;
+
+            text-align: center;
+
+        }
+
+
+        h1 {
+
+            margin-bottom: 40px;
+
+            color: white;
+
+            font-size:
+                clamp(32px, 8vw, 55px);
+
+            text-shadow:
+                0 5px 20px
+                rgba(0,0,0,0.2);
+
+        }
+
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+
+        button {
+
+            border: none;
+
+            border-radius: 15px;
+
+            padding:
+                15px 30px;
+
+            font-size: 19px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        #yes {
+
+            background: #2ecc71;
+
+            color: white;
+
+            box-shadow:
+                0 8px 20px
+                rgba(0,0,0,0.2);
+
+        }
+
+
+        #no {
+
+            background: #e74c3c;
+
+            color: white;
+
+            position: relative;
+
+            box-shadow:
+                0 8px 20px
+                rgba(0,0,0,0.2);
+
+        }
+
+
+        button:hover {
+
+            transform:
+                scale(1.08);
+
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            h1 {
+
+                font-size: 32px;
+
+            }
+
+
+            button {
+
+                padding:
+                    13px 25px;
+
+                font-size: 17px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+        <h1>
+            Do you LOVE ME? ❤️
+        </h1>
+
+
+        <div class="buttons">
+
+            <button id="yes">
+                YES ❤️
+            </button>
+
+
+            <button id="no">
+                NO 😢
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+
+        /* YES */
+
+        document
+            .getElementById("yes")
+            .addEventListener(
+                "click",
+                function() {
+
+                    window.location.href =
+                        "love.html";
+
+                }
+            );
+
+
+
+        /* NO */
+
+        document
+            .getElementById("no")
+            .addEventListener(
+                "click",
+                function() {
+
+                    const button = this;
+
+
+                    const maxX =
+                        window.innerWidth -
+                        button.offsetWidth -
+                        10;
+
+
+                    const maxY =
+                        window.innerHeight -
+                        button.offsetHeight -
+                        10;
+
+
+                    const x =
+                        Math.random() *
+                        Math.max(maxX, 10);
+
+
+                    const y =
+                        Math.random() *
+                        Math.max(maxY, 10);
+
+
+                    button.style.position =
+                        "fixed";
+
+
+                    button.style.left =
+                        x + "px";
+
+
+                    button.style.top =
+                        y + "px";
+
+                }
+            );
+
+    </script>
+
+
+</body>
+
+</html>

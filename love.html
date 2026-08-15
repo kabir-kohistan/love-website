@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>For Yosraim ❤️</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            overflow-y: auto;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    #701544 0%,
+                    #2b071f 40%,
+                    #08000f 100%
+                );
+
+        }
+
+
+        /* ---------- BACKGROUND ---------- */
+
+        .glow {
+
+            position: fixed;
+
+            width: 350px;
+
+            height: 350px;
+
+            left: 50%;
+
+            top: 30%;
+
+            transform:
+                translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background: #ff2f7d;
+
+            filter: blur(140px);
+
+            opacity: 0.22;
+
+            z-index: 0;
+
+            animation:
+                glowMove 6s
+                infinite alternate
+                ease-in-out;
+
+        }
+
+
+        /* ---------- MAIN ---------- */
+
+        .page {
+
+            min-height: 100vh;
+
+            padding: 50px 18px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .card {
+
+            width: 100%;
+
+            max-width: 680px;
+
+            padding: 40px 25px;
+
+            text-align: center;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+            border-radius: 30px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 25px 80px
+                rgba(0,0,0,0.55);
+
+            animation:
+                cardEnter 1.2s ease;
+
+        }
+
+
+        /* ---------- HEART ---------- */
+
+        .heart {
+
+            font-size: 80px;
+
+            margin-bottom: 20px;
+
+            animation:
+                heartbeat 1.3s infinite;
+
+            filter:
+                drop-shadow(
+                    0 0 25px #ff2f7d
+                );
+
+        }
+
+
+        /* ---------- PHOTO ---------- */
+
+        .photo {
+
+            width: 190px;
+
+            height: 190px;
+
+            margin:
+                0 auto 28px;
+
+            padding: 5px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff2f7d,
+                    #ff9fc4,
+                    white
+                );
+
+            box-shadow:
+                0 0 30px
+                rgba(255,47,125,0.6);
+
+            animation:
+                photoEnter 1.6s ease;
+
+        }
+
+
+        .photo img {
+
+            width: 100%;
+
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border:
+                4px solid #210619;
+
+        }
+
+
+        /* ---------- NAME ---------- */
+
+        h1 {
+
+            margin: 0 0 15px;
+
+            font-size:
+                clamp(42px, 9vw, 70px);
+
+            background:
+                linear-gradient(
+                    90deg,
+                    white,
+                    #ff79aa,
+                    white
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+            animation:
+                nameEnter 1.5s ease;
+
+        }
+
+
+        .subtitle {
+
+            margin-bottom: 35px;
+
+            color: #ffd9e7;
+
+            font-size: 19px;
+
+            line-height: 1.7;
+
+            animation:
+                fadeIn 2s ease;
+
+        }
+
+
+        /* ---------- LETTER ---------- */
+
+        .letter {
+
+            padding: 28px;
+
+            text-align: left;
+
+            border-radius: 22px;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            animation:
+                letterEnter 2s ease;
+
+        }
+
+
+        .letter-title {
+
+            margin-bottom: 22px;
+
+            text-align: center;
+
+            color: #ff9fc4;
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+        }
+
+
+        #message {
+
+            min-height: 190px;
+
+            color: #f8e6ee;
+
+            font-size: 18px;
+
+            line-height: 2;
+
+        }
+
+
+        /* ---------- BUTTON ---------- */
+
+        #surpriseBtn {
+
+            display: block;
+
+            margin:
+                30px auto 0;
+
+            padding:
+                15px 30px;
+
+            border-radius: 50px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.35);
+
+            background:
+                rgba(255,47,125,0.15);
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 0 25px
+                rgba(255,47,125,0.3);
+
+        }
+
+
+        #surpriseBtn:hover {
+
+            transform:
+                scale(1.08);
+
+            box-shadow:
+                0 0 45px
+                rgba(255,47,125,0.7);
+
+        }
+
+
+        /* ---------- FLOATING HEARTS ---------- */
+
+        .floating-heart {
+
+            position: fixed;
+
+            bottom: -50px;
+
+            pointer-events: none;
+
+            z-index: 1;
+
+            animation:
+                floatUp linear forwards;
+
+        }
+
+
+        /* ---------- ANIMATIONS ---------- */
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.18);
+            }
+
+        }
+
+
+        @keyframes photoEnter {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.3)
+                    rotate(-30deg);
+
+            }
+
+            60% {
+
+                opacity: 1;
+
+                transform:
+                    scale(1.1)
+                    rotate(5deg);
+
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform:
+                    scale(1)
+                    rotate(0deg);
+
+            }
+
+        }
+
+
+        @keyframes cardEnter {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(50px)
+                    scale(0.94);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+            }
+
+        }
+
+
+        @keyframes nameEnter {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        @keyframes letterEnter {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(25px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        @keyframes glowMove {
+
+            from {
+
+                transform:
+                    translate(-150px,-80px);
+
+            }
+
+            to {
+
+                transform:
+                    translate(150px,80px);
+
+            }
+
+        }
+
+
+        @keyframes floatUp {
+
+            from {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 0;
+
+            }
+
+            15% {
+                opacity: 0.9;
+            }
+
+            to {
+
+                transform:
+                    translateY(-110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* ---------- MOBILE ---------- */
+
+        @media (max-width: 600px) {
+
+            .page {
+
+                padding:
+                    35px 15px;
+
+            }
+
+
+            .card {
+
+                padding:
+                    32px 18px;
+
+                border-radius:
+                    25px;
+
+            }
+
+
+            .heart {
+
+                font-size: 65px;
+
+            }
+
+
+            .photo {
+
+                width: 160px;
+
+                height: 160px;
+
+            }
+
+
+            .subtitle {
+
+                font-size: 17px;
+
+            }
+
+
+            .letter {
+
+                padding: 21px;
+
+            }
+
+
+            #message {
+
+                font-size: 16px;
+
+                line-height: 1.9;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="glow"></div>
+
+
+    <main class="page">
+
+
+        <section class="card">
+
+
+            <!-- HEART -->
+
+            <div class="heart">
+                ❤️
+            </div>
+
+
+            <!-- PHOTO -->
+
+            <div class="photo">
+
+                <img
+                    src="images/love.jpg"
+                    alt="Yosraim"
+                >
+
+            </div>
+
+
+            <!-- NAME -->
+
+            <h1>
+                Yosraim ❤️
+            </h1>
+
+
+            <p class="subtitle">
+
+                You just made my heart smile. 🥰
+
+            </p>
+
+
+            <!-- LETTER -->
+
+            <div class="letter">
+
+
+                <div class="letter-title">
+
+                    💌 A Little Message For You
+
+                </div>
+
+
+                <p id="message"></p>
+
+
+                <button id="surpriseBtn">
+
+                    ✨ One More Thing...
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <script>
+
+
+        /* ---------- LETTER ---------- */
+
+        const message =
+
+        "Yosraim, I don't know if words can ever explain what you mean to me... " +
+
+        "But if I had to choose one person to keep in my happiest memories, " +
+
+        "it would always be you. ❤️ " +
+
+        "You make ordinary moments feel beautiful. " +
+
+        "Thank you for every smile, every little moment, and every memory we have created together. " +
+
+        "I hope this little website reminds you of one simple thing... " +
+
+        "you will always have a special place in my heart. ❤️‍🔥";
+
+
+        let position = 0;
+
+
+        function typeMessage() {
+
+
+            if (
+                position <
+                message.length
+            ) {
+
+
+                document
+                    .getElementById("message")
+                    .textContent +=
+                    message.charAt(position);
+
+
+                position++;
+
+
+                setTimeout(
+                    typeMessage,
+                    45
+                );
+
+            }
+
+        }
+
+
+        typeMessage();
+
+
+
+        /* ---------- FLOATING HEARTS ---------- */
+
+        function createHeart() {
+
+
+            const heart =
+                document.createElement(
+                    "div"
+                );
+
+
+            heart.className =
+                "floating-heart";
+
+
+            const icons = [
+
+                "❤️",
+                "💖",
+                "💕",
+                "💗",
+                "✨"
+
+            ];
+
+
+            heart.textContent =
+                icons[
+                    Math.floor(
+                        Math.random() *
+                        icons.length
+                    )
+                ];
+
+
+            heart.style.left =
+                Math.random() *
+                100 + "vw";
+
+
+            heart.style.fontSize =
+                (15 +
+                Math.random() * 20)
+                + "px";
+
+
+            heart.style.animationDuration =
+                (5 +
+                Math.random() * 6)
+                + "s";
+
+
+            document.body.appendChild(
+                heart
+            );
+
+
+            setTimeout(
+                () => heart.remove(),
+                11000
+            );
+
+        }
+
+
+        setInterval(
+            createHeart,
+            700
+        );
+
+
+
+        /* ---------- SURPRISE ---------- */
+
+        document
+            .getElementById(
+                "surpriseBtn"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+                    window.location.href =
+                        "surprise.html";
+
+                }
+            );
+
+
+    </script>
+
+
+</body>
+
+</html>

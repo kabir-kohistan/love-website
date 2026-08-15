@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Yosraim ❤️</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:
+    radial-gradient(
+        circle at 50% 15%,
+        #7d164f,
+        #30091f 45%,
+        #07000d
+    );
+}
+
+/* BACKGROUND */
+
+.glow{
+    position:fixed;
+    width:400px;
+    height:400px;
+    left:50%;
+    top:35%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:#ff2f7d;
+    filter:blur(150px);
+    opacity:.22;
+    z-index:0;
+    animation:glowMove 7s infinite alternate ease-in-out;
+}
+
+
+/* MUSIC */
+
+.music-box{
+    position:fixed;
+    top:15px;
+    right:15px;
+    width:220px;
+    padding:16px;
+    border-radius:20px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(15px);
+    text-align:center;
+    z-index:100;
+}
+
+.music-title{
+    color:#ffb1cc;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+#musicBtn{
+    border:none;
+    border-radius:50px;
+    padding:10px 23px;
+    background:#ff3f82;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.music-time{
+    display:flex;
+    justify-content:space-between;
+    margin-top:9px;
+    color:#eacbd9;
+    font-size:11px;
+}
+
+#progress{
+    width:100%;
+    margin-top:7px;
+    accent-color:#ff3f82;
+}
+
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    position:relative;
+    z-index:2;
+}
+
+.hero-content{
+    width:100%;
+    max-width:800px;
+    animation:heroEnter 1.5s ease;
+}
+
+.small-title{
+    color:#ff9fc4;
+    font-size:14px;
+    letter-spacing:5px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    margin:0;
+    font-size:clamp(42px,9vw,80px);
+    line-height:1.1;
+    background:
+    linear-gradient(
+        90deg,
+        white,
+        #ff76aa,
+        white
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    margin-top:30px;
+    font-size:19px;
+    line-height:1.9;
+    color:#f5dce7;
+}
+
+.scroll{
+    margin-top:50px;
+    color:#ff9fc4;
+    animation:bounce 2s infinite;
+}
+
+
+/* MESSAGE */
+
+.message-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:80px 20px;
+    position:relative;
+    z-index:2;
+}
+
+.message-card{
+    width:100%;
+    max-width:700px;
+    padding:45px 28px;
+    text-align:center;
+    border-radius:30px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+
+.big-heart{
+    font-size:80px;
+    margin-bottom:20px;
+    animation:heartbeat 1.3s infinite;
+}
+
+.message-card h2{
+    color:#ff9fc4;
+    font-size:clamp(34px,7vw,52px);
+}
+
+.message-card p{
+    font-size:18px;
+    line-height:2;
+    color:#f8e5ed;
+}
+
+
+/* GALLERY */
+
+.gallery-section{
+    min-height:100vh;
+    padding:90px 20px;
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.gallery-title{
+    font-size:clamp(35px,7vw,55px);
+    color:#ff9fc4;
+}
+
+.gallery-subtitle{
+    color:#e9ccd9;
+    font-size:17px;
+    margin-bottom:50px;
+}
+
+.gallery{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.photo-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    padding:7px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+}
+
+.photo-card img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    display:block;
+    border-radius:20px;
+    cursor:pointer;
+    transition:transform .7s;
+}
+
+.photo-card img:hover{
+    transform:scale(1.06);
+}
+
+.caption{
+    position:absolute;
+    left:20px;
+    right:20px;
+    bottom:20px;
+    padding:12px;
+    border-radius:15px;
+    background:rgba(0,0,0,.45);
+}
+
+
+/* LOVE LETTER */
+
+.letter-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:80px 20px;
+    position:relative;
+    z-index:2;
+}
+
+.letter-card{
+    width:100%;
+    max-width:700px;
+    padding:50px 30px;
+    text-align:center;
+    border-radius:30px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(18px);
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+
+.letter-icon{
+    font-size:75px;
+    animation:heartbeat 1.3s infinite;
+}
+
+.letter-card h2{
+    color:#ff9fc4;
+    font-size:clamp(35px,7vw,55px);
+}
+
+#typingText{
+    min-height:250px;
+    font-size:19px;
+    line-height:2;
+    color:#f8e5ed;
+    white-space:pre-line;
+}
+
+.heart-button{
+    margin-top:30px;
+    padding:15px 28px;
+    border:none;
+    border-radius:50px;
+    background:
+    linear-gradient(
+        135deg,
+        #ff3f82,
+        #ff76aa
+    );
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.secret-message{
+    display:none;
+    margin-top:35px;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,47,125,.10);
+    border:1px solid rgba(255,118,170,.25);
+    color:white;
+    font-size:18px;
+    line-height:2;
+    animation:cardEnter 1s ease;
+}
+
+
+/* LIGHTBOX */
+
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.94);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:500;
+    opacity:0;
+    visibility:hidden;
+    transition:.4s;
+}
+
+.lightbox.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:85vh;
+    border-radius:20px;
+    transform:scale(.7);
+    transition:.5s;
+}
+
+.lightbox.active img{
+    transform:scale(1);
+}
+
+.close-lightbox{
+    position:absolute;
+    top:20px;
+    right:25px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+}
+
+
+/* FINAL */
+
+.final{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:70px 20px;
+    position:relative;
+    z-index:2;
+}
+
+.final-content{
+    max-width:700px;
+}
+
+.final h2{
+    color:#ff9fc4;
+    font-size:clamp(45px,9vw,75px);
+}
+
+.final p{
+    color:#f5dce7;
+    font-size:19px;
+    line-height:1.9;
+}
+
+.forever{
+    margin-top:35px;
+    padding:16px 35px;
+    border-radius:50px;
+    border:1px solid #ff78aa;
+    background:rgba(255,47,125,.2);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+
+/* CINEMATIC END */
+
+.cinematic-end{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(
+        circle,
+        #3b0b27,
+        #050008 75%
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    z-index:1000;
+    opacity:0;
+    visibility:hidden;
+    transition:
+    opacity 1.8s ease;
+}
+
+.cinematic-end.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.end-content{
+    width:90%;
+    max-width:700px;
+    transform:translateY(45px);
+    transition:transform 1.8s ease;
+}
+
+.cinematic-end.show .end-content{
+    transform:translateY(0);
+}
+
+.end-heart{
+    font-size:90px;
+    margin-bottom:25px;
+    animation:heartbeat 1.3s infinite;
+    filter:drop-shadow(
+        0 0 35px #ff2f7d
+    );
+}
+
+.end-content h2{
+    font-size:clamp(35px,8vw,65px);
+    line-height:1.25;
+    background:
+    linear-gradient(
+        90deg,
+        white,
+        #ff76aa,
+        white
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.end-content p{
+    margin-top:25px;
+    color:#e9ccd9;
+    font-size:18px;
+}
+
+.end-line{
+    width:100px;
+    height:2px;
+    margin:35px auto;
+    background:#ff5c99;
+    box-shadow:
+    0 0 20px #ff2f7d;
+}
+
+.end-content h3{
+    color:#ff9fc4;
+    letter-spacing:8px;
+    font-size:20px;
+}
+
+.end-content button{
+    margin-top:30px;
+    padding:14px 30px;
+    border:1px solid #ff78aa;
+    border-radius:50px;
+    background:rgba(255,47,125,.15);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+
+/* FLOATING HEARTS */
+
+.floating-heart{
+    position:fixed;
+    bottom:-50px;
+    pointer-events:none;
+    z-index:1;
+    animation:floatUp linear forwards;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes heartbeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.18);
+    }
+
+}
+
+@keyframes heroEnter{
+
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(12px);
+    }
+
+}
+
+@keyframes glowMove{
+
+    from{
+        transform:translate(-150px,-80px);
+    }
+
+    to{
+        transform:translate(150px,80px);
+    }
+
+}
+
+@keyframes floatUp{
+
+    from{
+        transform:
+        translateY(0)
+        rotate(0deg);
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    to{
+        transform:
+        translateY(-110vh)
+        rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+@keyframes cardEnter{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .music-box{
+        top:10px;
+        right:10px;
+        width:190px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .photo-card img{
+        height:430px;
+    }
+
+    .letter-card{
+        padding:40px 20px;
+    }
+
+    #typingText{
+        font-size:17px;
+        min-height:280px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="glow"></div>
+
+
+<!-- MUSIC -->
+
+<audio id="music">
+
+    <source
+    src="music/love.mp3"
+    type="audio/mpeg">
+
+</audio>
+
+
+<div class="music-box">
+
+    <div class="music-title">
+        🎵 Our Little Song
+    </div>
+
+    <button id="musicBtn">
+        ▶️ Play
+    </button>
+
+    <div class="music-time">
+
+        <span id="current">
+            0:00
+        </span>
+
+        <span id="total">
+            0:00
+        </span>
+
+    </div>
+
+    <input
+    id="progress"
+    type="range"
+    min="0"
+    max="100"
+    value="0">
+
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+    <div class="small-title">
+        A LITTLE SECRET
+    </div>
+
+    <h1>
+        There is something<br>
+        I want you to know... ❤️
+    </h1>
+
+    <p>
+        Some feelings are too beautiful
+        to fit into a simple message.
+    </p>
+
+    <div class="scroll">
+        ↓ Keep scrolling ↓
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- MESSAGE -->
+
+<section class="message-section">
+
+<div class="message-card">
+
+    <div class="big-heart">
+        ❤️
+    </div>
+
+    <h2>
+        You Are Special
+    </h2>
+
+    <p>
+
+        Yosraim...
+
+        <br><br>
+
+        Among all the people in this world,
+        somehow our paths crossed.
+
+        <br><br>
+
+        And I'm honestly grateful they did.
+
+        <br><br>
+
+        You made ordinary moments
+        feel beautiful.
+
+        <br><br>
+
+        I don't need a perfect reason
+        to care about you.
+
+        <br><br>
+
+        I just do. ❤️
+
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="gallery-section">
+
+    <h2 class="gallery-title">
+        Our Little Memories 📸
+    </h2>
+
+    <p class="gallery-subtitle">
+        Every picture holds a little piece
+        of a beautiful memory. ❤️
+    </p>
+
+
+    <div class="gallery">
+
+
+        <div class="photo-card">
+
+            <img
+            src="images/photo1.jpg"
+            alt="Memory 1"
+            onclick="openPhoto(this.src)">
+
+            <div class="caption">
+                A beautiful moment ❤️
+            </div>
+
+        </div>
+
+
+        <div class="photo-card">
+
+            <img
+            src="images/photo2.jpg"
+            alt="Memory 2"
+            onclick="openPhoto(this.src)">
+
+            <div class="caption">
+                One more memory to keep 💖
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- LOVE LETTER -->
+
+<section class="letter-section">
+
+<div class="letter-card">
+
+    <div class="letter-icon">
+        💌
+    </div>
+
+    <h2>
+        A Letter For You
+    </h2>
+
+    <p id="typingText"></p>
+
+    <button
+    class="heart-button"
+    id="heartButton"
+    onclick="openHeart()"
+    style="display:none;">
+
+        💌 Open My Heart
+
+    </button>
+
+
+    <div
+    class="secret-message"
+    id="secretMessage">
+
+        Yosraim... ❤️
+
+        <br><br>
+
+        I may not always know
+        the perfect words to say,
+
+        <br><br>
+
+        but I hope you always know
+        how special you are to me.
+
+        <br><br>
+
+        Thank you for being part
+        of my story.
+
+        <br><br>
+
+        And if I had to choose again...
+
+        <br><br>
+
+        I would still choose you. ❤️
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- PHOTO VIEW -->
+
+<div
+class="lightbox"
+id="lightbox"
+onclick="closePhoto(event)">
+
+    <button
+    class="close-lightbox"
+    onclick="closePhoto(event)">
+
+        ×
+
+    </button>
+
+    <img
+    id="lightboxImage"
+    src=""
+    alt="Memory">
+
+</div>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+<div class="final-content">
+
+    <div class="big-heart">
+        💖
+    </div>
+
+    <h2>
+        Yosraim
+    </h2>
+
+    <p>
+
+        If you ever wonder how much
+        you mean to me...
+
+        <br><br>
+
+        Remember this little website.
+
+        <br><br>
+
+        I made every part of it
+        thinking about you.
+
+        <br><br>
+
+        And I hope every time you see it,
+        you smile.
+
+        ❤️
+
+    </p>
+
+    <button
+    class="forever"
+    onclick="startCinematicEnd()">
+
+        Forever? ❤️
+
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- CINEMATIC END -->
+
+<div
+class="cinematic-end"
+id="cinematicEnd">
+
+    <div class="end-content">
+
+        <div class="end-heart">
+            ❤️
+        </div>
+
+        <h2>
+
+            I would choose you,
+
+            <br>
+
+            again and again.
+
+        </h2>
+
+        <p>
+            No matter where life takes us...
+        </p>
+
+        <div class="end-line"></div>
+
+        <h3>
+            THE END ❤️
+        </h3>
+
+        <button
+        onclick="restartLove()">
+
+            ↻ Start Again
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* MUSIC */
+
+const music =
+document.getElementById("music");
+
+const musicBtn =
+document.getElementById("musicBtn");
+
+const progress =
+document.getElementById("progress");
+
+const current =
+document.getElementById("current");
+
+const total =
+document.getElementById("total");
+
+
+musicBtn.onclick =
+async function(){
+
+    try{
+
+        if(music.paused){
+
+            await music.play();
+
+            musicBtn.textContent =
+            "⏸️ Pause";
+
+        }
+
+        else{
+
+            music.pause();
+
+            musicBtn.textContent =
+            "▶️ Play";
+
+        }
+
+    }
+
+    catch(error){
+
+        musicBtn.textContent =
+        "❌ Music Error";
+
+        alert(
+        "Make sure love.mp3 is inside the music folder."
+        );
+
+    }
+
+};
+
+
+music.onloadedmetadata =
+function(){
+
+    total.textContent =
+    formatTime(
+        music.duration
+    );
+
+};
+
+
+music.ontimeupdate =
+function(){
+
+    if(music.duration){
+
+        progress.value =
+        (
+            music.currentTime /
+            music.duration
+        ) * 100;
+
+    }
+
+    current.textContent =
+    formatTime(
+        music.currentTime
+    );
+
+};
+
+
+progress.oninput =
+function(){
+
+    if(music.duration){
+
+        music.currentTime =
+        (
+            progress.value /
+            100
+        ) * music.duration;
+
+    }
+
+};
+
+
+function formatTime(seconds){
+
+    if(
+        !seconds ||
+        isNaN(seconds)
+    ){
+
+        return "0:00";
+
+    }
+
+    const minutes =
+    Math.floor(
+        seconds / 60
+    );
+
+    const sec =
+    Math.floor(
+        seconds % 60
+    )
+    .toString()
+    .padStart(2,"0");
+
+    return minutes + ":" + sec;
+
+}
+
+
+/* LOVE LETTER */
+
+const letterText =
+`Yosraim...
+
+I may not always know
+the perfect words to say.
+
+But there is something
+I want you to know...
+
+Meeting you was one of
+those beautiful surprises
+life gives us.
+
+And somehow,
+you became someone
+very special to me.
+
+I don't know what
+the future holds...
+
+But I know one thing:
+
+I'm happy that I met you. ❤️`;
+
+
+const typingText =
+document.getElementById(
+    "typingText"
+);
+
+const heartButton =
+document.getElementById(
+    "heartButton"
+);
+
+let letterIndex = 0;
+
+
+function typeLetter(){
+
+    if(
+        letterIndex <
+        letterText.length
+    ){
+
+        typingText.textContent +=
+        letterText.charAt(
+            letterIndex
+        );
+
+        letterIndex++;
+
+        setTimeout(
+            typeLetter,
+            45
+        );
+
+    }
+
+    else{
+
+        heartButton.style.display =
+        "inline-block";
+
+    }
+
+}
+
+
+setTimeout(
+    typeLetter,
+    1000
+);
+
+
+/* SECRET MESSAGE */
+
+function openHeart(){
+
+    const secret =
+    document.getElementById(
+        "secretMessage"
+    );
+
+    secret.style.display =
+    "block";
+
+    heartButton.style.display =
+    "none";
+
+}
+
+
+/* PHOTO */
+
+function openPhoto(src){
+
+    const lightbox =
+    document.getElementById(
+        "lightbox"
+    );
+
+    const image =
+    document.getElementById(
+        "lightboxImage"
+    );
+
+    image.src = src;
+
+    lightbox.classList.add(
+        "active"
+    );
+
+    document.body.style.overflow =
+    "hidden";
+
+}
+
+
+function closePhoto(event){
+
+    if(
+        event.target.id ===
+        "lightbox" ||
+
+        event.target.classList.contains(
+            "close-lightbox"
+        )
+    ){
+
+        document
+        .getElementById(
+            "lightbox"
+        )
+        .classList.remove(
+            "active"
+        );
+
+        document.body.style.overflow =
+        "";
+
+    }
+
+}
+
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+
+    const heart =
+    document.createElement(
+        "div"
+    );
+
+    heart.className =
+    "floating-heart";
+
+    const icons = [
+        "❤️",
+        "💖",
+        "💕",
+        "💗",
+        "✨"
+    ];
+
+    heart.textContent =
+    icons[
+        Math.floor(
+            Math.random() *
+            icons.length
+        )
+    ];
+
+    heart.style.left =
+    Math.random() *
+    100 +
+    "vw";
+
+    heart.style.fontSize =
+    (
+        15 +
+        Math.random() *
+        22
+    ) +
+    "px";
+
+    heart.style.animationDuration =
+    (
+        5 +
+        Math.random() *
+        6
+    ) +
+    "s";
+
+    document.body.appendChild(
+        heart
+    );
+
+    setTimeout(
+        function(){
+
+            heart.remove();
+
+        },
+        11000
+    );
+
+}
+
+
+setInterval(
+    createHeart,
+    700
+);
+
+
+/* CINEMATIC END */
+
+const cinematicEnd =
+document.getElementById(
+    "cinematicEnd"
+);
+
+
+function startCinematicEnd(){
+
+    cinematicEnd.classList.add(
+        "show"
+    );
+
+    document.body.style.overflow =
+    "hidden";
+
+}
+
+
+function restartLove(){
+
+    window.location.href =
+    "index.html";
+
+}
+
+
+</script>
+
+</body>
+</html>
